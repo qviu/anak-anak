@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://anak-anak.com/sitemap.xml

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Anak-anak.com: bermain dan belajar</title>
+<meta name="claude:search" content="Situs bermain dan belajar untuk anak Indonesia usia 3 sampai 8 tahun. Anak mengenal huruf, menghitung, mewarnai, membaca cerita bergambar, memainkan angklung, dan bermain tebak gambar. Tampilannya pemandangan kampung penuh warna dengan ilustrasi hewan. Kids learning games, alphabet, counting, coloring book, storybook, memory game.">
+<meta name="description" content="Belajar huruf, angka, mewarnai, cerita bergambar, angklung, dan permainan untuk anak Indonesia usia 3–8 tahun. Gratis, tanpa iklan, tanpa pendaftaran.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://anak-anak.com/">
+<meta property="og:type" content="website"><meta property="og:locale" content="id_ID"><meta property="og:url" content="https://anak-anak.com/">
+<meta property="og:title" content="Anak-anak.com: bermain dan belajar"><meta property="og:description" content="Huruf, angka, mewarnai, cerita, angklung, dan permainan. Gratis dan tanpa iklan.">
+<meta property="og:image" content="https://anak-anak.com/og-image.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#59c5f0" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#16205a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="ikon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="ikon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="font/grandstander-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header class="atas">
+  <a class="logo" href="#beranda" aria-label="Anak-anak.com, ke beranda"><b>anak</b><i></i><b>anak</b></a>
+  <nav aria-label="Menu utama"><a href="#huruf">Huruf</a><a href="#angka">Angka</a><a href="#warna">Mewarnai</a><a href="#cerita">Cerita</a><a href="#musik">Angklung</a><a href="#main">Bermain</a></nav>
+  <a class="pulang" href="#beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z" fill="currentColor"/></svg>Beranda</a>
+  <button id="suara" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path class="on" d="M16 8c2 2 2 6 0 8M19 5c4 4 4 10 0 14" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/><path class="off" d="M16 9l6 6m0-6l-6 6" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg><span>Suara nyala</span></button>
+</header>
+<main id="isi">
+
+<section class="view" id="v-beranda" data-judul="Anak-anak.com: bermain dan belajar">
+  <div class="langit">
+    <div class="sapa"><h1 tabindex="-1">Ayo bermain sambil belajar!</h1><p>Huruf, angka, gambar, cerita, dan lagu untuk anak usia 3 sampai 8 tahun. Coba sentuh hewan-hewannya.</p></div>
+    <div id="kampung"></div>
+  </div>
+  <h2 class="sr">Pilih kegiatan</h2>
+  <div class="pintu" id="pintu"></div>
+  <div class="ortu-singkat"><div><h2>Untuk ayah, ibu, dan guru</h2><p>Tidak ada iklan, pendaftaran, atau pelacak di situs ini. Anak bisa langsung bermain, dan Anda bisa menemani.</p></div><a class="tbl" href="#orang-tua">Baca panduan orang tua</a></div>
+</section>
+
+<section class="view" id="v-huruf" data-w="merah" data-judul="Belajar huruf A sampai Z" hidden>
+  <div class="kepala"><h1 tabindex="-1">Huruf A sampai Z</h1><p>Sentuh sebuah huruf untuk melihat dan mendengarnya.</p></div>
+  <div class="meja">
+    <div class="kertas kartu-huruf">
+      <div class="lihat"><div id="h-besar" class="besar"></div><button id="h-gambar" class="polos"></button><p id="h-kata" class="kata"></p></div>
+      <div class="tulis" hidden><canvas id="h-kanvas" width="640" height="560" aria-label="Tempat menebalkan huruf"></canvas></div>
+      <div class="baris"><button class="tbl bulat" id="h-prev" aria-label="Huruf sebelumnya">‹</button><button class="tbl bulat" id="h-next" aria-label="Huruf berikutnya">›</button><button class="tbl" id="h-dengar">Dengarkan</button><button class="tbl" id="h-tulis">Tulis hurufnya</button><button class="tbl" id="h-kecil" hidden>Huruf kecil</button><button class="tbl" id="h-hapus" hidden>Hapus</button></div>
+    </div>
+    <div class="abjad" id="abjad"></div>
+  </div>
+</section>
+
+<section class="view" id="v-angka" data-w="kuning" data-judul="Belajar angka dan berhitung" hidden>
+  <div class="kepala"><h1 tabindex="-1">Ayo berhitung</h1><div class="pilih" id="a-mode"><button data-m="hitung" aria-pressed="true">Menghitung</button><button data-m="berapa" aria-pressed="false">Ada berapa?</button><button data-m="tambah" aria-pressed="false">Tambah</button><button data-m="kurang" aria-pressed="false">Kurang</button></div></div>
+  <div class="kertas" id="a-papan"></div>
+  <div class="angka20" id="a-angka"></div>
+</section>
+
+<section class="view" id="v-warna" data-w="biru" data-judul="Mewarnai gambar" hidden>
+  <div class="kepala"><h1 tabindex="-1">Mewarnai</h1><p>Pilih warna, lalu sentuh bagian gambar.</p></div>
+  <div class="meja">
+    <div class="kertas"><div id="w-gambar"></div><div class="baris"><button class="tbl" id="w-batal">Batalkan</button><button class="tbl" id="w-ulang">Mulai lagi</button><button class="tbl luar" id="w-simpan">Simpan gambar</button><button class="tbl luar" id="w-cetak">Cetak</button></div></div>
+    <div><div class="palet" id="palet" role="group" aria-label="Pilih warna"></div><div class="halaman" id="w-halaman" role="group" aria-label="Pilih gambar"></div></div>
+  </div>
+</section>
+
+<section class="view" id="v-cerita" data-w="hijau" data-judul="Cerita bergambar" hidden>
+  <div class="kepala"><h1 tabindex="-1">Cerita bergambar</h1><p id="c-ket">Pilih satu cerita, lalu baca bersama.</p></div>
+  <div id="c-rak" class="rak"></div>
+  <div id="c-buku" class="kertas buku" hidden></div>
+</section>
+
+<section class="view" id="v-musik" data-w="pink" data-judul="Bermain angklung" hidden>
+  <div class="kepala"><h1 tabindex="-1">Angklung</h1><p id="m-ket">Sentuh angklung untuk membunyikannya.</p></div>
+  <div class="pilih" id="m-lagu"></div>
+  <div class="angklung" id="angklung"></div>
+  <div class="baris"><button class="tbl" id="m-dengar" hidden>Dengarkan lagunya</button></div>
+  <p class="catat">Angklung adalah alat musik bambu dari Jawa Barat. Cara memainkannya digoyangkan, dan biasanya satu orang memegang satu nada. UNESCO mengakui angklung sebagai warisan budaya takbenda pada tahun 2010.</p>
+</section>
+
+<section class="view" id="v-main" data-w="jingga" data-judul="Permainan anak" hidden>
+  <div class="kepala"><h1 tabindex="-1">Bermain</h1><div class="pilih" id="g-mode"><button data-m="kembar" aria-pressed="true">Kartu kembar</button><button data-m="bayang" aria-pressed="false">Bayangan siapa?</button><button data-m="depan" aria-pressed="false">Huruf depan</button></div></div>
+  <div class="kertas" id="g-papan"></div>
+</section>
+
+<section class="view" id="v-orang-tua" data-w="malam" data-judul="Panduan orang tua" hidden>
+  <div class="kepala"><h1 tabindex="-1">Panduan orang tua</h1></div>
+  <div class="kertas ortu">
+    <h2>Bermain bersama anak</h2>
+    <p><b>Usia 3–4 tahun.</b> Mulai dari mewarnai, angklung, dan kartu kembar dengan 3 pasang. Sebut nama gambar bersama-sama, tidak perlu mengejar hafal huruf.</p>
+    <p><b>Usia 5–6 tahun.</b> Coba menebalkan huruf dan menghitung sampai 20. Lanjutkan dengan menulis huruf yang sama di kertas.</p>
+    <p><b>Usia 7–8 tahun.</b> Minta anak membacakan cerita untuk Anda, lalu bahas pertanyaan di halaman terakhir. Tambah dan kurang cocok untuk latihan singkat.</p>
+    <h2>Waktu layar</h2>
+    <p>Organisasi Kesehatan Dunia (WHO) menyarankan anak usia 2–4 tahun duduk di depan layar tidak lebih dari 1 jam sehari, dan lebih sedikit lebih baik. Untuk anak di bawah 2 tahun, waktu layar tidak dianjurkan. Tidak ada hitungan skor harian di situs ini, jadi anak bebas berhenti kapan saja.</p>
+    <h2>Data dan keamanan</h2>
+    <p>Situs ini tidak meminta nama, foto, atau surel, tidak memasang iklan maupun pelacak, dan tidak memuat tautan ke situs lain. Hasil mewarnai dan pengaturan suara hanya disimpan di peramban perangkat Anda.</p>
+    <div class="baris kiri"><button class="tbl" id="o-hapus">Hapus data tersimpan</button><span id="o-status" role="status"></span></div>
+    <h2>Suara</h2>
+    <p>Huruf dan cerita dibacakan oleh suara bawaan perangkat. <span id="o-suara"></span></p>
+    <h2>Jika anak membutuhkan bantuan</h2>
+    <p>Untuk melaporkan kekerasan terhadap anak, hubungi layanan SAPA 129 dari Kementerian Pemberdayaan Perempuan dan Perlindungan Anak di nomor telepon <b>129</b> atau WhatsApp <b>08111-129-129</b>. Dalam keadaan darurat, hubungi <b>112</b>.</p>
+  </div>
+</section>
+<noscript><p class="kertas">Nyalakan JavaScript di peramban untuk bermain di situs ini.</p></noscript>
+</main>
+<footer><span>Anak-anak.com, tempat bermain dan belajar anak Indonesia</span><a href="#orang-tua">Panduan orang tua</a></footer>
+<div id="puji" role="status" aria-live="polite"></div>
+<script src="gambar.js?v=1"></script>
+<script src="data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
