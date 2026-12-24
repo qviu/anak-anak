@@ -64,3 +64,20 @@ const LAGU = [
   ['Bapak Jakob', '12311231 345-345-'],
   ['Ode Kegembiraan', '3345543211233-22- 3345543211232-11-']
 ];
+
+/* Lagu belajar. Lirik asli situs ini, melodi rakyat dan klasik milik umum.
+   baris: [nada, lirik]. Nada 1-8 seperti di atas, "-" = ditahan satu ketuk. Suku kata dipisah "-", satu suku kata per nada. */
+const NYANYI = [
+  { judul: 'Huruf Vokal', nada: 'Row, Row, Row Your Boat', tempo: 210, gbr: ['ayam', 'ikan', 'ular', 'ember', 'ombak'], baris: [
+    ['1--1--1-23--', 'A I U E O'], ['3-23-45-----', 'hu-ruf vo-kal-ku'], ['888555333111', 'A a-yam, I i-kan, U u-lar, E em-ber,'], ['5-43-21-----', 'O om-bak bi-ru']] },
+  { judul: 'Hitung Jari', nada: 'Ode Kegembiraan, Beethoven', tempo: 260, gbr: ['jeruk', 'bola', 'nanas'], baris: [
+    ['3-3-4-5-5-4-3-2-', 'Sa-tu, du-a, ti-ga, em-pat,'], ['1-1-2-3-3--22---', 'li-ma, e-nam, dan tu-juh,'], ['3-3-4-5-5-4-3-2-', 'de-la-pan, la-lu sem-bi-lan,'], ['1-1-2-3-2--11---', 'se-pu-luh ja-ri ta-ngan!']] },
+  { judul: 'Warna-Warni', nada: 'Mary Had a Little Lamb', tempo: 480, gbr: ['semangka', 'nanas', 'daun', 'ombak'], baris: [
+    ['3212333-', 'Me-rah war-na se-mang-ka,'], ['222-355-', 'ku-ning na-nas ma-nis,'], ['32123333', 'hi-jau da-un, bi-ru la-ut,'], ['22321---', 'in-dah war-na-nya!']] },
+  { judul: 'Tujuh Hari', nada: 'Twinkle, Twinkle, Little Star', tempo: 480, gbr: ['matahari', 'bintang'], baris: [
+    ['1155665-', 'Se-nin, Se-la-sa, Ra-bu,'], ['4433221-', 'Ka-mis, Ju-mat, dan Sab-tu.'], ['5544332-', 'Ming-gu ha-ri ke-tu-juh,'], ['5544332-', 'ki-ta li-bur ber-sa-ma.'], ['1155665-', 'Tu-juh ha-ri se-ming-gu,'], ['4433221-', 'a-yo nya-nyi ber-sa-ma!']] },
+  { judul: 'Tubuhku', nada: 'London Bridge', tempo: 250, gbr: ['kucing', 'bunga', 'wortel'], baris: [
+    ['5--65-4-3-4-5---', 'Du-a ma-ta me-li-hat,'], ['2-3-4---3-4-5---', 'te-li-nga men-de-ngar,'], ['5--65-4-3-4-5---', 'hi-dung men-ci-um bu-nga,'], ['2---5---3-1-----', 'mu-lut ma-kan!']] },
+  { judul: 'Cuci Tangan', nada: 'Bapak Jakob', tempo: 270, gbr: ['ember', 'bintang'], baris: [
+    ['1-2-3-1-', 'Cu-ci ta-ngan,'], ['1-2-3-1-', 'cu-ci ta-ngan,'], ['3-4-5---', 'ber-sa-bun,'], ['3-4-5---', 'ber-sa-bun.'], ['56543-1-', 'Go-sok se-la ja-ri,'], ['56543-1-', 'bi-las sam-pai ber-sih,'], ['1-5-1---', 'ke-ring-kan,'], ['1-5-1---', 'ke-ring-kan!']] }
+];

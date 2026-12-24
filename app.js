@@ -77,7 +77,9 @@ $('pintu').innerHTML = [
   ['cerita', 'Cerita', 'Baca tiga cerita bergambar', '--hijau', '#fff', `<path d="M40 60c50-18 90-12 122 10 32-22 72-28 122-10v110c-50-14-90-10-122 12-32-22-72-26-122-12z" fill="#fffdf6"/><path d="M162 70c32-22 72-28 122-10v110c-50-14-90-10-122 12z" fill="#e9e2cc"/>` + tempel('kucing', 62, 62, 84) + tempel('layang', 186, 36, 96)],
   ['musik', 'Angklung', 'Mainkan lagu dengan bambu', '--pink', '#1d2433', `<path d="M30 34h264v10H30z" fill="#7a4a21"/>` + [0, 1, 2, 3].map(i => tabung(48 + i * 62, 40, 118 - i * 14) + tabung(76 + i * 62, 40, 78 - i * 9)).join('') + `<path d="M36 168h252v10H36z" fill="#7a4a21"/>`],
   ['main', 'Bermain', 'Kartu kembar dan tebak gambar', '--jingga', '#1d2433', `<g transform="rotate(-8 80 110)"><rect x="34" y="44" width="92" height="112" rx="14" fill="#e5383b"/><text x="80" y="124" text-anchor="middle" font-family="Grandstander" font-weight="900" font-size="66" fill="#fff">?</text></g><g transform="rotate(5 210 104)"><rect x="150" y="36" width="116" height="130" rx="14" fill="#fffdf6"/>${tempel('harimau', 160, 52, 96)}</g>`]
-].map(([h, n, k, w, c, g]) => `<a href="#${h}" style="--w:var(${w});--t:${c}"><span>${n}<small>${k}</small></span><svg viewBox="0 0 320 184" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">${g}</svg></a>`).join('');
+,
+  ['lagu', 'Lagu', 'Enam lagu belajar dengan liriknya', '--ungu', '#fff', tempel('kucing', 20, 64, 116) + tempel('ayam', 118, 76, 104, -1) + tempel('lebah', 214, 92, 80) + `<g fill="#ffc53d"><path d="M150 22l46-10v44a12 9 0 1 1-7-8V28l-32 7v29a12 9 0 1 1-7-8z"/><path d="M256 30h7c0 12 18 12 14 30-3-9-8-10-14-10v24a12 9 0 1 1-7-8z"/><path d="M60 14h6c0 11 16 11 12 27-3-8-7-9-12-9v20a11 8 0 1 1-6-7z"/></g>`]
+].map(([h, n, k, w, c, g]) => `<a href="#${h}" class="${h === 'lagu' ? 'lebar' : ''}" style="--w:var(${w});--t:${c}"><span>${n}<small>${k}</small></span><svg viewBox="0 0 320 184" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">${g}</svg></a>`).join('');
 
 /* ---------- huruf ---------- */
 const AZ = Object.keys(HURUF); let huruf = 'A', kecil = false, menulis = false;
@@ -205,6 +207,37 @@ $('m-lagu').innerHTML = ['Main bebas', ...LAGU.map(l => l[0])].map((l, i) => `<b
 $$('button', $('m-lagu')).forEach((b, i) => b.onclick = () => { bersih(); lagu = i - 1; langkah = 0; not = lagu < 0 ? [] : [...LAGU[lagu][1]].filter(c => /\d/.test(c)).map(c => c - 1); tekan($$('button', $('m-lagu')), b); $('m-dengar').hidden = lagu < 0; petunjuk(); });
 $('m-dengar').onclick = () => { bersih(); let w = 0; for (const c of LAGU[lagu][1]) { if (c === ' ') continue; if (c !== '-') nanti(() => goyang(c - 1), w); w += 480; } };
 
+/* ---------- lagu ---------- */
+let nyanyi = 0, pelan = false, memutar = false;
+const padam = () => $$('.nyala,.kini', $('l-lirik')).forEach(e => e.classList.remove('nyala', 'kini'));
+const berhenti = () => { memutar = false; $('l-putar').textContent = 'Putar lagu'; padam(); };
+const putar = (dari, sampai) => { // memutar baris dari..sampai
+  bersih(); padam(); memutar = true; $('l-putar').textContent = 'Berhenti';
+  const l = NYANYI[nyanyi], ketuk = l.tempo * (pelan ? 1.5 : 1), brs = $$('button', $('l-lirik')); let w = 150;
+  for (let b = dari; b <= sampai; b++) {
+    const suku = $$('span', brs[b]); let k = 0;
+    for (const m of l.baris[b][0].matchAll(/(\d)(-*)/g)) {
+      const s = suku[k++], lama = (1 + m[2].length) * ketuk, f = FREK[m[1] - 1];
+      nanti(() => {
+        padam(); s.classList.add('nyala'); brs[b].classList.add('kini');
+        denting(f, 0, .24, Math.max(.35, lama / 1000), 'triangle'); denting(f * 2, 0, .05, .3);
+      }, w); w += lama;
+    }
+  }
+  nanti(() => { berhenti(); if (dari !== sampai) puji(); }, w + 100);
+};
+const bukaLagu = i => {
+  bersih(); nyanyi = i; const l = NYANYI[i]; tekan($$('button', $('l-daftar')), $$('button', $('l-daftar'))[i]);
+  $('l-judul').textContent = l.judul; $('l-gambar').innerHTML = l.gbr.map(g => gambar(g)).join('');
+  $('l-lirik').innerHTML = l.baris.map(b => `<button aria-label="${b[1].replaceAll('-', '')}">${b[1].split(' ').map(k => k.split('-').map(s => `<span>${s}</span>`).join('')).join(' ')}</button>`).join('');
+  $$('button', $('l-lirik')).forEach((b, k) => b.onclick = () => putar(k, k));
+  $('l-nada').textContent = `Sentuh satu baris untuk mengulang baris itu. Lirik: anak-anak.com. Melodi: ${l.nada}.`; berhenti();
+};
+$('l-daftar').innerHTML = NYANYI.map(l => `<button>${l.judul}</button>`).join('');
+$$('button', $('l-daftar')).forEach((b, i) => b.onclick = () => bukaLagu(i));
+$('l-putar').onclick = () => { if (memutar) { bersih(); berhenti(); } else putar(0, NYANYI[nyanyi].baris.length - 1); };
+$('l-pelan').onclick = () => { pelan = !pelan; $('l-pelan').setAttribute('aria-pressed', pelan); if (memutar) { bersih(); berhenti(); } };
+
 /* ---------- permainan ---------- */
 const SEMUA = Object.values(HURUF).map(h => h[0]), HEWAN = ['ayam', 'cicak', 'flamingo', 'gajah', 'harimau', 'ikan', 'kucing', 'lebah', 'ular', 'zebra', 'nanas', 'payung', 'topi', 'wortel', 'rumah', 'daun'];
 let gMode = 'kembar', pasang = 6;
@@ -239,8 +272,8 @@ $('o-hapus').onclick = () => { try { ['aa-warna', 'aa-suara'].forEach(k => local
 
 /* ---------- pindah halaman ---------- */
 const bersih = () => { $('puji').classList.remove('ada'); jeda.forEach(clearTimeout); jeda = []; diam(); };
-const DI = { merah: '#fff', kuning: '#1d2433', biru: '#fff', hijau: '#fff', pink: '#1d2433', jingga: '#1d2433', malam: '#fff' };
-const BUKA = { huruf: () => tampilHuruf(huruf), angka: bukaAngka, warna: () => bukaGambar(hal), cerita: rak, main: bukaMain, musik: petunjuk };
+const DI = { merah: '#fff', kuning: '#1d2433', biru: '#fff', hijau: '#fff', pink: '#1d2433', jingga: '#1d2433', malam: '#fff', ungu: '#fff' };
+const BUKA = { huruf: () => tampilHuruf(huruf), angka: bukaAngka, warna: () => bukaGambar(hal), cerita: rak, main: bukaMain, musik: petunjuk, lagu: () => bukaLagu(nyanyi) };
 let pertama = true;
 const rute = () => {
   let v = location.hash.slice(1); if (!$('v-' + v)) { if (v && !pertama) return; v = 'beranda'; }
