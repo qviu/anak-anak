@@ -56,7 +56,9 @@ nav a:hover,nav a[aria-current]{background:#fff;color:#1d2433}
 .ortu-singkat h2{font-size:30px;margin:0 0 6px}.ortu-singkat p{margin:0;max-width:60ch}
 footer{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center;padding:14px max(5vw,16px);font-size:16px;background:#141b3f;color:#fff}
 footer a{color:#fff;padding:10px 0}
-.qviu{display:flex;align-items:center;gap:10px}.qviu img{display:block;box-sizing:content-box;padding:6px 12px;border-radius:14px;background:#fff}
+.qviu{display:flex;align-items:center;gap:10px}.qviu img{display:block;box-sizing:content-box;padding:6px 12px;border-radius:14px;background:#eaf5b0}
+@media(max-width:900px){footer>span:first-child{flex-basis:100%}}
+@media(max-width:480px){.qviu{font-size:0;gap:0}}
 
 /* halaman kegiatan */
 .view:not(#v-beranda){max-width:1240px;margin:auto;padding:12px max(3vw,16px) 40px}
